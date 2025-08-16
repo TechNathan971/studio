@@ -1,6 +1,8 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset, SidebarTrigger, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
 import { SidebarNav } from "@/components/layout/sidebar-nav"
@@ -122,9 +124,9 @@ export default function DashboardPage() {
             </Card>
           </div>
           <footer className="mt-auto border-t pt-4 text-center text-sm text-muted-foreground">
-              <a href="#" className="px-2 hover:text-primary">Billing</a>
-              <a href="#" className="px-2 hover:text-primary">Support Docs</a>
-              <a href="#" className="px-2 hover:text-primary">Feedback</a>
+              <Link href="/support" className="px-2 hover:text-primary">Billing</Link>
+              <Link href="/support" className="px-2 hover:text-primary">Support Docs</Link>
+              <Link href="/support" className="px-2 hover:text-primary">Feedback</Link>
           </footer>
         </main>
       </SidebarInset>

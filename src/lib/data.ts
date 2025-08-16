@@ -41,6 +41,11 @@ export const navItems: NavItem[] = [
     href: "/charts",
     icon: BarChart,
   },
+  {
+    title: "Support",
+    href: "/support",
+    icon: LifeBuoy,
+  },
 ];
 
 export const userNavItems = [

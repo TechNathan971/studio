@@ -1,0 +1,98 @@
+
+"use client"
+
+import React from 'react';
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
+import { Header } from "@/components/layout/header"
+import { SidebarNav } from "@/components/layout/sidebar-nav"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { Input } from "@/components/ui/input"
+import { Search } from "lucide-react"
+
+
+export default function SupportPage() {
+    const faqs = [
+        {
+            question: "How do I create a new cluster?",
+            answer: "To create a new cluster, navigate to the 'Clusters' page and click the 'Create Cluster' button. Follow the on-screen instructions to configure and launch your new cluster."
+        },
+        {
+            question: "Where can I find my billing information?",
+            answer: "You can find your billing information by clicking on your user avatar in the top right corner and selecting 'Billing' from the dropdown menu."
+        },
+        {
+            question: "How can I import data into a collection?",
+            answer: "From the 'Collections' view, select the desired database and collection. Click the 'Import Data' button and choose your file format to begin the import process."
+        },
+        {
+            question: "Can I add other users to my project?",
+            answer: "Yes, you can manage user permissions by going to 'Settings' and navigating to the 'Users' tab. From there, you can invite new members and assign roles."
+        }
+    ];
+
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <h2 className="text-xl font-semibold text-sidebar-foreground">Atlas Simplified</h2>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarNav />
+        </SidebarContent>
+        <SidebarFooter>
+          <Button variant="outline" className="w-full">Get Help</Button>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <Header />
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+          <div className="flex items-center justify-between">
+            <div>
+                <h1 className="text-lg font-semibold md:text-2xl">Support Center</h1>
+                <p className="text-muted-foreground">Find help and answers to your questions.</p>
+            </div>
+          </div>
+          
+          <Card>
+            <CardHeader>
+                <CardTitle>Search Documentation</CardTitle>
+                <CardDescription>Have a question? Find the answer in our documentation.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="relative">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input placeholder="Search for answers..." className="pl-8" />
+                </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+                <CardTitle>Frequently Asked Questions</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Accordion type="single" collapsible className="w-full">
+                    {faqs.map((faq, index) => (
+                        <AccordionItem value={`item-${index}`} key={index}>
+                            <AccordionTrigger>{faq.question}</AccordionTrigger>
+                            <AccordionContent>
+                                {faq.answer}
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+            </CardContent>
+          </Card>
+           
+          <footer className="mt-auto border-t pt-4 text-center text-sm text-muted-foreground">
+              <a href="/support" className="px-2 hover:text-primary">Billing</a>
+              <a href="/support" className="px-2 hover:text-primary">Support Docs</a>
+              <a href="/support" className="px-2 hover:text-primary">Feedback</a>
+          </footer>
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}

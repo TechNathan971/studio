@@ -1,5 +1,7 @@
+
 "use client"
 
+import Link from "next/link"
 import { useTheme } from "next-themes"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -91,9 +93,11 @@ export function UserNav() {
           </DropdownMenuSub>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <LifeBuoy className="mr-2 h-4 w-4" />
-          <span>Support Docs</span>
+        <DropdownMenuItem asChild>
+          <Link href="/support">
+            <LifeBuoy className="mr-2 h-4 w-4" />
+            <span>Support Docs</span>
+          </Link>
         </DropdownMenuItem>
         <DropdownMenuItem>
           <LogOut className="mr-2 h-4 w-4" />
