@@ -9,7 +9,7 @@ import { SidebarNav } from "@/components/layout/sidebar-nav"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BarChart, LineChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, AreaChart, Area } from 'recharts'
+import { BarChart, AreaChart, Area, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { AlertTriangle, ArrowRightLeft, Database, LayoutDashboard, Link as LinkIcon, ShieldCheck, Activity } from "lucide-react"
 import { usageData, healthData, recentActivity } from "@/lib/data"
 
@@ -106,8 +106,8 @@ export default function DashboardPage() {
                           borderColor: "hsl(var(--border))",
                         }}
                       />
-                      <Area type="monotone" dataKey="cpu" stroke="hsl(var(--chart-1))" fill="url(#colorCpu)" activeDot={{ r: 8 }} name="CPU (%)" />
-                      <Area type="monotone" dataKey="memory" stroke="hsl(var(--chart-2))" fill="url(#colorMemory)" name="Memory (%)" />
+                      <Area type="monotone" dataKey="cpu" stroke="hsl(var(--chart-1))" fillOpacity={1} fill="url(#colorCpu)" activeDot={{ r: 8 }} name="CPU (%)" />
+                      <Area type="monotone" dataKey="memory" stroke="hsl(var(--chart-2))" fillOpacity={1} fill="url(#colorMemory)" name="Memory (%)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 )}
@@ -135,11 +135,7 @@ export default function DashboardPage() {
                           borderColor: "hsl(var(--border))",
                         }}
                       />
-                      <Bar dataKey="value" >
-                        {usageData.map((entry, index) => (
-                           <div key={`cell-${index}`} style={{ backgroundColor: index === 2 ? 'hsl(var(--chart-2))' : 'hsl(var(--chart-1))' }} />
-                        ))}
-                      </Bar>
+                      <Bar dataKey="value" fill="hsl(var(--chart-1))" />
                     </BarChart>
                   </ResponsiveContainer>
                 )}
