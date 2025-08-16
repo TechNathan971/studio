@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { LayoutDashboard, Database, Table, BarChart, Settings, LifeBuoy, LogOut, Lock, User, Cog } from 'lucide-react';
+import { LayoutDashboard, Database, Table, BarChart, Settings, LifeBuoy, LogOut, Lock, User, Cog, FolderGit2 } from 'lucide-react';
 
 export type NavItem = {
   title: string;
@@ -17,6 +17,11 @@ export const navItems: NavItem[] = [
     title: "Dashboard",
     href: "/",
     icon: LayoutDashboard,
+  },
+  {
+    title: "Projects",
+    href: "/projects",
+    icon: FolderGit2,
   },
   {
     title: "Clusters",
@@ -80,6 +85,13 @@ export const userNavItems = [
     { title: 'Profile', href: '#', icon: 'User' },
     { title: 'Billing', href: '#', icon: 'CreditCard' },
     { title: 'Settings', href: '#', icon: 'Settings' },
+];
+
+export const projects = [
+    { name: "Project 1", description: "Primary project for production applications.", clusters: 3, teamSize: 5, lastActivity: "2 hours ago" },
+    { name: "Project 2", description: "Development and staging environment.", clusters: 2, teamSize: 8, lastActivity: "5 hours ago" },
+    { name: "Data Science", description: "Analytics and machine learning workloads.", clusters: 1, teamSize: 3, lastActivity: "1 day ago" },
+    { name: "Internal Tools", description: "Projects for internal company applications.", clusters: 4, teamSize: 12, lastActivity: "2 days ago" },
 ];
 
 export const clusters = [
