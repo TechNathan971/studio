@@ -1,7 +1,7 @@
 
 "use client"
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
@@ -18,13 +18,30 @@ import { useToast } from "@/hooks/use-toast"
 
 export default function AccountPage() {
   const { toast } = useToast();
-  const [name, setName] = useState("Admin User");
-  const [email, setEmail] = useState("admin@example.com");
+  
+  // State for persisted profile data
+  const [savedName, setSavedName] = useState("Admin User");
+  const [savedEmail, setSavedEmail] = useState("admin@example.com");
+
+  // State for temporary edits
+  const [name, setName] = useState(savedName);
+  const [email, setEmail] = useState(savedEmail);
+
   const [avatarSrc, setAvatarSrc] = useState("https://placehold.co/100x100.png");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  
+  useEffect(() => {
+    setName(savedName);
+    setEmail(savedEmail);
+  }, [savedName, savedEmail]);
+
 
   const handleSaveProfile = () => {
     // In a real app, you'd call an API here.
+    // For now, we'll just update the "saved" state.
+    setSavedName(name);
+    setSavedEmail(email);
+    
     console.log("Saving profile:", { name, email });
     toast({
       title: "Profile Updated",
