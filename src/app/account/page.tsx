@@ -1,5 +1,4 @@
 
-
 "use client"
 
 import React, { useState, useRef } from 'react';
@@ -25,6 +24,8 @@ export default function AccountPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleSaveProfile = () => {
+    // In a real app, you'd call an API here.
+    console.log("Saving profile:", { name, email });
     toast({
       title: "Profile Updated",
       description: "Your profile information has been successfully updated.",
