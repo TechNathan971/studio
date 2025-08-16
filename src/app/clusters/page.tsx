@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Badge } from "@/components/ui/badge"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { clusters } from "@/lib/data"
-import { CheckCircle, AlertTriangle, PauseCircle, MoreVertical, Play, Link as LinkIcon } from "lucide-react"
+import { CheckCircle, AlertTriangle, PauseCircle, MoreVertical, Play, Link as LinkIcon, Database } from "lucide-react"
 
 const statusMap = {
   ok: { icon: CheckCircle, color: "bg-green-500", label: "Healthy" },
@@ -88,8 +88,8 @@ export default function ClustersPage() {
                       <span className="text-muted-foreground">Version</span>
                       <span>{cluster.version}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Tier</span>
+                     <div className="flex justify-between">
+                      <span className="text-muted-foreground">Type</span>
                       <Badge variant="secondary">{cluster.type}</Badge>
                     </div>
                   </CardContent>

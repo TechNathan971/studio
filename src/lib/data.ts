@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { LayoutGrid, Database, Table, BarChart, Settings, LifeBuoy, LogOut, Lock, User } from 'lucide-react';
+import { LayoutDashboard, Database, Table, BarChart, Settings, LifeBuoy, LogOut, Lock, User } from 'lucide-react';
 
 export type NavItem = {
   title: string;
@@ -14,9 +14,14 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   {
+    title: "Dashboard",
+    href: "/",
+    icon: LayoutDashboard,
+  },
+  {
     title: "Clusters",
     href: "/clusters",
-    icon: LayoutGrid,
+    icon: Database,
   },
   {
     title: "Databases",

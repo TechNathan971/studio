@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { BarChart, LineChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
-import { CheckCircle, AlertTriangle, Cpu, MemoryStick, Link as LinkIcon, BarChart as BarChartIcon } from "lucide-react"
+import { CheckCircle, AlertTriangle, Cpu, MemoryStick, Link as LinkIcon, BarChart as BarChartIcon, LayoutDashboard, Database } from "lucide-react"
 import { usageData, healthData } from "@/lib/data"
 
 function StatCard({ title, value, icon: Icon, isLoading }: { title: string; value: string; icon: React.ElementType, isLoading: boolean }) {
@@ -60,7 +60,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <StatCard title="Active Clusters" value="3" icon={LayoutGrid} isLoading={isLoading} />
+            <StatCard title="Active Clusters" value="3" icon={LayoutDashboard} isLoading={isLoading} />
             <StatCard title="Databases" value="12" icon={Database} isLoading={isLoading} />
             <StatCard title="Total Connections" value="1,234" icon={LinkIcon} isLoading={isLoading} />
             <StatCard title="Issues" value="1" icon={AlertTriangle} isLoading={isLoading} />
@@ -131,26 +131,5 @@ export default function DashboardPage() {
         </main>
       </SidebarInset>
     </SidebarProvider>
-  )
-}
-
-function LayoutGrid(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="7" height="7" x="3" y="3" rx="1" />
-      <rect width="7" height="7" x="14" y="3" rx="1" />
-      <rect width="7" height="7" x="14" y="14" rx="1" />
-      <rect width="7" height="7" x="3" y="14" rx="1" />
-    </svg>
-  )
-}
-
-function Database(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <ellipse cx="12" cy="5" rx="9" ry="3" />
-      <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-      <path d="M3 12A9 3 0 0 0 21 12" />
-    </svg>
   )
 }
