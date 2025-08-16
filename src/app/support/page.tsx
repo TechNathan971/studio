@@ -24,7 +24,7 @@ export default function SupportPage() {
         },
         {
             question: "Where can I find my billing information?",
-            answer: "You can find your billing information by clicking on your user avatar in the top right corner and selecting 'Billing' from the dropdown menu."
+            answer: "You can find your billing information by clicking on your user avatar in the top right corner and selecting 'Billing' from the dropdown menu, or by visiting the billing page directly."
         },
         {
             question: "How can I import data into a collection?",
@@ -90,14 +90,18 @@ export default function SupportPage() {
             </CardHeader>
             <CardContent>
                 <Accordion type="single" collapsible className="w-full" defaultValue={filteredFaqs.length > 0 ? "item-0" : undefined}>
-                    {filteredFaqs.map((faq, index) => (
-                        <AccordionItem value={`item-${index}`} key={index}>
-                            <AccordionTrigger>{faq.question}</AccordionTrigger>
-                            <AccordionContent>
-                                {faq.answer}
-                            </AccordionContent>
-                        </AccordionItem>
-                    ))}
+                    {filteredFaqs.length > 0 ? (
+                        filteredFaqs.map((faq, index) => (
+                            <AccordionItem value={`item-${index}`} key={index}>
+                                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                                <AccordionContent>
+                                    {faq.answer}
+                                </AccordionContent>
+                            </AccordionItem>
+                        ))
+                    ) : (
+                        <p className="text-muted-foreground text-center py-4">No results found.</p>
+                    )}
                 </Accordion>
             </CardContent>
           </Card>
