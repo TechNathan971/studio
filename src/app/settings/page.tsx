@@ -1,0 +1,150 @@
+
+"use client"
+
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
+import { Header } from "@/components/layout/header"
+import { SidebarNav } from "@/components/layout/sidebar-nav"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+
+export default function SettingsPage() {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <h2 className="text-xl font-semibold text-sidebar-foreground">Atlas Simplified</h2>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarNav />
+        </SidebarContent>
+        <SidebarFooter>
+          <Button variant="outline" className="w-full">Get Help</Button>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <Header />
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+          <div>
+            <h1 className="text-lg font-semibold md:text-2xl">Account Settings</h1>
+            <p className="text-muted-foreground">Manage your account, profile, and notification settings.</p>
+          </div>
+          
+          <Tabs defaultValue="profile" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="profile">Profile</TabsTrigger>
+              <TabsTrigger value="security">Security</TabsTrigger>
+              <TabsTrigger value="notifications">Notifications</TabsTrigger>
+            </TabsList>
+            <TabsContent value="profile">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Profile</CardTitle>
+                  <CardDescription>This is how others will see you on the site.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="flex items-center gap-4">
+                    <Avatar className="h-20 w-20">
+                      <AvatarImage src="https://placehold.co/100x100.png" alt="@user" data-ai-hint="user avatar" />
+                      <AvatarFallback>U</AvatarFallback>
+                    </Avatar>
+                    <Button variant="outline">Change Photo</Button>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="name">Name</Label>
+                    <Input id="name" defaultValue="Admin User" />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input id="email" type="email" defaultValue="admin@example.com" />
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button>Save Profile</Button>
+                </CardFooter>
+              </Card>
+            </TabsContent>
+            <TabsContent value="security">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Security</CardTitle>
+                  <CardDescription>Update your password and manage account security.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="current-password">Current Password</Label>
+                    <Input id="current-password" type="password" />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="new-password">New Password</Label>
+                    <Input id="new-password" type="password" />
+                  </div>
+                   <div className="grid gap-2">
+                    <Label htmlFor="confirm-password">Confirm New Password</Label>
+                    <Input id="confirm-password" type="password" />
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button>Update Password</Button>
+                </CardFooter>
+              </Card>
+            </TabsContent>
+            <TabsContent value="notifications">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Notifications</CardTitle>
+                  <CardDescription>Manage how you receive notifications.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
+                    <div className="space-y-0.5">
+                      <Label>Product Updates</Label>
+                      <p className="text-xs text-muted-foreground">
+                        Receive emails about new features and product updates.
+                      </p>
+                    </div>
+                    <Switch defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
+                    <div className="space-y-0.5">
+                      <Label>Security Alerts</Label>
+                       <p className="text-xs text-muted-foreground">
+                        Receive emails about suspicious activity in your account.
+                      </p>
+                    </div>
+                    <Switch defaultChecked />
+                  </div>
+                   <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
+                    <div className="space-y-0.5">
+                      <Label>Weekly Reports</Label>
+                       <p className="text-xs text-muted-foreground">
+                        Get a summary of your account activity delivered weekly.
+                      </p>
+                    </div>
+                    <Switch />
+                  </div>
+                </CardContent>
+                <CardFooter>
+                    <Button>Save Preferences</Button>
+                </CardFooter>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <footer className="mt-auto border-t pt-4 text-center text-sm text-muted-foreground">
+              <Link href="/support" className="px-2 hover:text-primary">Billing</Link>
+              <Link href="/support" className="px-2 hover:text-primary">Support Docs</Link>
+              <Link href="/support" className="px-2 hover:text-primary">Feedback</Link>
+          </footer>
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}

@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { LayoutGrid, Database, Table, BarChart, Settings, LifeBuoy, LogOut, Lock } from 'lucide-react';
+import { LayoutGrid, Database, Table, BarChart, Settings, LifeBuoy, LogOut, Lock, User } from 'lucide-react';
 
 export type NavItem = {
   title: string;
@@ -47,6 +47,11 @@ export const navItems: NavItem[] = [
     icon: Settings,
     collapsible: true,
     items: [
+      {
+        title: "Account",
+        href: "/settings",
+        icon: User
+      },
       {
         title: "Permissions",
         href: "/permissions",
