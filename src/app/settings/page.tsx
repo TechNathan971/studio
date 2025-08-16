@@ -139,7 +139,7 @@ export default function SettingsPage() {
           </Tabs>
 
           <footer className="mt-auto border-t pt-4 text-center text-sm text-muted-foreground">
-              <Link href="/support" className="px-2 hover:text-primary">Billing</Link>
+              <Link href="/billing" className="px-2 hover:text-primary">Billing</Link>
               <Link href="/support" className="px-2 hover:text-primary">Support Docs</Link>
               <Link href="/support" className="px-2 hover:text-primary">Feedback</Link>
           </footer>
