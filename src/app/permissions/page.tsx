@@ -13,8 +13,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MoreHorizontal, PlusCircle } from "lucide-react"
+import { useToast } from "@/hooks/use-toast";
 
 const initialUsers = [
   { id: 1, name: "Admin User", email: "admin@example.com", role: "Owner", status: "Active" },
@@ -36,6 +38,10 @@ export default function PermissionsPage() {
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedRole, setSelectedRole] = useState("");
+  const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
+  const [newUserEmail, setNewUserEmail] = useState("");
+  const [newUserRole, setNewUserRole] = useState("Viewer");
+  const { toast } = useToast();
 
   const handleEditClick = (user: User) => {
     setSelectedUser(user);
@@ -54,6 +60,32 @@ export default function PermissionsPage() {
       setSelectedUser(null);
     }
   };
+
+  const handleInviteUser = () => {
+    if (!newUserEmail) {
+        toast({
+            title: "Error",
+            description: "Email address is required.",
+            variant: "destructive",
+        })
+        return;
+    }
+    const newUser: User = {
+        id: users.length + 1,
+        name: "New User", // Placeholder name
+        email: newUserEmail,
+        role: newUserRole,
+        status: "Invited",
+    }
+    setUsers([...users, newUser]);
+    toast({
+        title: "Success!",
+        description: `Invitation sent to ${newUserEmail}.`,
+    });
+    setIsInviteDialogOpen(false);
+    setNewUserEmail("");
+    setNewUserRole("Viewer");
+  }
 
   return (
     <SidebarProvider>
@@ -76,7 +108,43 @@ export default function PermissionsPage() {
               <h1 className="text-lg font-semibold md:text-2xl">Manage Permissions</h1>
               <p className="text-muted-foreground">Invite users and manage their roles within the organization.</p>
             </div>
-            <Button><PlusCircle className="mr-2 h-4 w-4" /> Invite User</Button>
+            <Dialog open={isInviteDialogOpen} onOpenChange={setIsInviteDialogOpen}>
+                <DialogTrigger asChild>
+                    <Button><PlusCircle className="mr-2 h-4 w-4" /> Invite User</Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Invite a new user</DialogTitle>
+                        <DialogDescription>
+                            Enter the email address and select a role for the new user.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="email" className="text-right">Email</Label>
+                            <Input id="email" type="email" placeholder="user@example.com" className="col-span-3" value={newUserEmail} onChange={(e) => setNewUserEmail(e.target.value)} />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                             <Label htmlFor="role-invite" className="text-right">
+                                Role
+                            </Label>
+                             <Select value={newUserRole} onValueChange={setNewUserRole}>
+                                <SelectTrigger id="role-invite" className="col-span-3">
+                                    <SelectValue placeholder="Select a role" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="Developer">Developer</SelectItem>
+                                    <SelectItem value="Viewer">Viewer</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <Button variant="outline" onClick={() => setIsInviteDialogOpen(false)}>Cancel</Button>
+                        <Button onClick={handleInviteUser}>Send Invitation</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
           </div>
           
           <Card>
