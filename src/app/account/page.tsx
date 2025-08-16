@@ -2,7 +2,7 @@
 
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
@@ -21,6 +21,8 @@ export default function AccountPage() {
   const { toast } = useToast();
   const [name, setName] = useState("Admin User");
   const [email, setEmail] = useState("admin@example.com");
+  const [avatarSrc, setAvatarSrc] = useState("https://placehold.co/100x100.png");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleSaveProfile = () => {
     toast({
@@ -43,12 +45,26 @@ export default function AccountPage() {
     });
   };
   
-  const handleChangePhoto = () => {
-    toast({
-      title: "Photo Changed",
-      description: "Your profile picture has been updated.",
-    });
-  }
+  const handlePhotoChangeClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          setAvatarSrc(e.target.result as string);
+          toast({
+            title: "Photo Changed",
+            description: "Your profile picture has been updated.",
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   return (
     <SidebarProvider>
@@ -88,10 +104,17 @@ export default function AccountPage() {
                 <CardContent className="space-y-6">
                   <div className="flex items-center gap-4">
                     <Avatar className="h-20 w-20">
-                      <AvatarImage src="https://placehold.co/100x100.png" alt="@user" data-ai-hint="user avatar" />
+                      <AvatarImage src={avatarSrc} alt="@user" data-ai-hint="user avatar" />
                       <AvatarFallback>U</AvatarFallback>
                     </Avatar>
-                    <Button variant="outline" onClick={handleChangePhoto}>Change Photo</Button>
+                    <Input 
+                      type="file" 
+                      ref={fileInputRef} 
+                      onChange={handleFileChange} 
+                      className="hidden" 
+                      accept="image/*"
+                    />
+                    <Button variant="outline" onClick={handlePhotoChangeClick}>Change Photo</Button>
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="name">Name</Label>
