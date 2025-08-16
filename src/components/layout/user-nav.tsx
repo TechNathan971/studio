@@ -60,9 +60,11 @@ export function UserNav() {
             <span>Settings</span>
           </DropdownMenuItem>
           {userRole === "Owner" && (
-            <DropdownMenuItem>
-              <Lock className="mr-2 h-4 w-4" />
-              <span>Manage Permissions</span>
+            <DropdownMenuItem asChild>
+              <Link href="/permissions">
+                <Lock className="mr-2 h-4 w-4" />
+                <span>Manage Permissions</span>
+              </Link>
             </DropdownMenuItem>
           )}
         </DropdownMenuGroup>
