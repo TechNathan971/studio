@@ -1,7 +1,7 @@
 
 "use client"
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
@@ -14,8 +14,41 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import { useToast } from "@/hooks/use-toast"
 
 export default function SettingsPage() {
+  const { toast } = useToast();
+  const [name, setName] = useState("Admin User");
+  const [email, setEmail] = useState("admin@example.com");
+
+  const handleSaveProfile = () => {
+    toast({
+      title: "Profile Updated",
+      description: "Your profile information has been successfully updated.",
+    });
+  };
+
+  const handleUpdatePassword = () => {
+     toast({
+      title: "Password Updated",
+      description: "Your password has been changed successfully.",
+    });
+  };
+
+  const handleSaveChanges = () => {
+    toast({
+      title: "Preferences Saved",
+      description: "Your notification settings have been updated.",
+    });
+  };
+  
+  const handleChangePhoto = () => {
+    toast({
+      title: "Photo Changed",
+      description: "Your profile picture has been updated.",
+    });
+  }
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -55,19 +88,19 @@ export default function SettingsPage() {
                       <AvatarImage src="https://placehold.co/100x100.png" alt="@user" data-ai-hint="user avatar" />
                       <AvatarFallback>U</AvatarFallback>
                     </Avatar>
-                    <Button variant="outline">Change Photo</Button>
+                    <Button variant="outline" onClick={handleChangePhoto}>Change Photo</Button>
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="name">Name</Label>
-                    <Input id="name" defaultValue="Admin User" />
+                    <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" defaultValue="admin@example.com" />
+                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button>Save Profile</Button>
+                  <Button onClick={handleSaveProfile}>Save Profile</Button>
                 </CardFooter>
               </Card>
             </TabsContent>
@@ -92,7 +125,7 @@ export default function SettingsPage() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button>Update Password</Button>
+                  <Button onClick={handleUpdatePassword}>Update Password</Button>
                 </CardFooter>
               </Card>
             </TabsContent>
@@ -132,7 +165,7 @@ export default function SettingsPage() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                    <Button>Save Preferences</Button>
+                    <Button onClick={handleSaveChanges}>Save Preferences</Button>
                 </CardFooter>
               </Card>
             </TabsContent>
