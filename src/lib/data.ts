@@ -132,3 +132,10 @@ export const healthData = [
   { name: 'May', cpu: 60, memory: 70 },
   { name: 'Jun', cpu: 58, memory: 65 },
 ];
+
+export const recentActivity = [
+  { description: 'New user "dev1@example.com" was invited to "Project 2".', timestamp: '5 minutes ago' },
+  { description: 'Cluster "Cluster-Prod" health status changed to "Warning".', timestamp: '30 minutes ago' },
+  { description: 'Deployment to "Project 1" was successful.', timestamp: '1 hour ago' },
+  { description: 'Database "analytics" was created in "Data Science" project.', timestamp: '3 hours ago' },
+];

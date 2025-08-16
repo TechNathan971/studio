@@ -10,12 +10,12 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { BarChart, LineChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
-import { CheckCircle, AlertTriangle, Cpu, MemoryStick, Link as LinkIcon, BarChart as BarChartIcon, LayoutDashboard, Database } from "lucide-react"
-import { usageData, healthData } from "@/lib/data"
+import { AlertTriangle, ArrowRightLeft, Database, LayoutDashboard, Link as LinkIcon, ShieldCheck, Activity } from "lucide-react"
+import { usageData, healthData, recentActivity } from "@/lib/data"
 
-function StatCard({ title, value, icon: Icon, isLoading }: { title: string; value: string; icon: React.ElementType, isLoading: boolean }) {
-  return (
-    <Card>
+function StatCard({ title, value, icon: Icon, isLoading, href }: { title: string; value: string; icon: React.ElementType; isLoading: boolean, href?: string }) {
+  const CardComponent = (
+    <Card className="transition-all hover:shadow-md">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium">{title}</CardTitle>
         <Icon className="h-4 w-4 text-muted-foreground" />
@@ -29,13 +29,18 @@ function StatCard({ title, value, icon: Icon, isLoading }: { title: string; valu
       </CardContent>
     </Card>
   )
+
+  if(href) {
+    return <Link href={href}>{CardComponent}</Link>
+  }
+  return CardComponent;
 }
 
 export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2000);
+    const timer = setTimeout(() => setIsLoading(false), 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -59,11 +64,13 @@ export default function DashboardPage() {
             <h1 className="text-lg font-semibold md:text-2xl">Dashboard</h1>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <StatCard title="Active Clusters" value="3" icon={LayoutDashboard} isLoading={isLoading} />
-            <StatCard title="Databases" value="12" icon={Database} isLoading={isLoading} />
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <StatCard title="Active Clusters" value="3" icon={LayoutDashboard} isLoading={isLoading} href="/clusters" />
+            <StatCard title="Databases" value="12" icon={Database} isLoading={isLoading} href="/collections" />
             <StatCard title="Total Connections" value="1,234" icon={LinkIcon} isLoading={isLoading} />
             <StatCard title="Issues" value="1" icon={AlertTriangle} isLoading={isLoading} />
+            <StatCard title="Data Transfer" value="2.5 TB" icon={ArrowRightLeft} isLoading={isLoading} />
+            <StatCard title="Uptime" value="99.98%" icon={ShieldCheck} isLoading={isLoading} />
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
@@ -123,6 +130,32 @@ export default function DashboardPage() {
               </CardContent>
             </Card>
           </div>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Activity className="h-5 w-5" /> Recent Activity</CardTitle>
+              <CardDescription>A log of recent activities across your projects.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <div className="space-y-4">
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                </div>
+              ) : (
+                <ul className="space-y-2">
+                  {recentActivity.map((activity, index) => (
+                    <li key={index} className="flex items-center justify-between text-sm border-b pb-2">
+                      <p>{activity.description}</p>
+                      <p className="text-muted-foreground">{activity.timestamp}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+
           <footer className="mt-auto border-t pt-4 text-center text-sm text-muted-foreground">
               <Link href="/billing" className="px-2 hover:text-primary">Billing</Link>
               <Link href="/support" className="px-2 hover:text-primary">Support Docs</Link>
