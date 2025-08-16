@@ -51,7 +51,9 @@ export default function SupportPage() {
           <SidebarNav />
         </SidebarContent>
         <SidebarFooter>
-          <Button variant="outline" className="w-full">Get Help</Button>
+          <Link href="/support" className="w-full">
+            <Button variant="outline" className="w-full">Get Help</Button>
+          </Link>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>

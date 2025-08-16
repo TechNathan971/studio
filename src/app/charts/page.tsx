@@ -2,7 +2,6 @@
 "use client"
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
@@ -114,7 +113,9 @@ export default function ChartsPage() {
             <SidebarNav />
           </SidebarContent>
           <SidebarFooter>
-            <Button variant="outline" className="w-full">Get Help</Button>
+            <Link href="/support" className="w-full">
+              <Button variant="outline" className="w-full">Get Help</Button>
+            </Link>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
