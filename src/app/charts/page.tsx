@@ -14,8 +14,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { chartDashboards } from "@/lib/data"
+import { chartDashboards, usageData, healthData } from "@/lib/data"
 import { PlusCircle, Filter, Bot, BarChart as BarChartIcon } from 'lucide-react'
+import { BarChart, LineChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
+
 
 export default function ChartsPage() {
     const [showAISuggestions, setShowAISuggestions] = useState(false);
@@ -30,6 +32,77 @@ export default function ChartsPage() {
     const handleAddSample = () => {
         console.log("Adding sample dashboard...");
     };
+
+    const chartComponents = [
+      (
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={healthData}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "hsl(var(--background))",
+                borderColor: "hsl(var(--border))",
+              }}
+            />
+            <Line type="monotone" dataKey="cpu" stroke="hsl(var(--chart-1))" activeDot={{ r: 8 }} name="CPU (%)" dot={false} />
+            <Line type="monotone" dataKey="memory" stroke="hsl(var(--chart-2))" name="Memory (%)" dot={false} />
+          </LineChart>
+        </ResponsiveContainer>
+      ),
+      (
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={usageData}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+            <Tooltip
+              cursor={{ fill: "hsl(var(--muted))" }}
+              contentStyle={{
+                backgroundColor: "hsl(var(--background))",
+                borderColor: "hsl(var(--border))",
+              }}
+            />
+            <Bar dataKey="value" fill="hsl(var(--chart-1))" />
+          </BarChart>
+        </ResponsiveContainer>
+      ),
+       (
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={healthData.map(d => ({...d, cpu: d.cpu * 1.2, memory: d.memory * 0.8}))}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "hsl(var(--background))",
+                borderColor: "hsl(var(--border))",
+              }}
+            />
+            <Line type="monotone" dataKey="cpu" stroke="hsl(var(--chart-3))" name="CPU (%)" dot={false}/>
+            <Line type="monotone" dataKey="memory" stroke="hsl(var(--chart-4))" name="Memory (%)" dot={false} />
+          </LineChart>
+        </ResponsiveContainer>
+      ),
+       (
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={usageData.map(d => ({...d, value: d.value * 0.7}))} layout="vertical">
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+            <YAxis type="category" dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} />
+            <Tooltip
+              cursor={{ fill: "hsl(var(--muted))" }}
+              contentStyle={{
+                backgroundColor: "hsl(var(--background))",
+                borderColor: "hsl(var(--border))",
+              }}
+            />
+            <Bar dataKey="value" fill="hsl(var(--chart-2))" />
+          </BarChart>
+        </ResponsiveContainer>
+      )
+    ];
 
     return (
       <SidebarProvider>
@@ -141,15 +214,15 @@ export default function ChartsPage() {
             )}
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {chartDashboards.map(dashboard => (
+              {chartDashboards.map((dashboard, index) => (
                   <Card key={dashboard.id}>
                       <CardHeader>
                           <CardTitle>{dashboard.title}</CardTitle>
                           <CardDescription>{dashboard.description}</CardDescription>
                       </CardHeader>
                       <CardContent>
-                          <div className="relative aspect-video w-full bg-muted rounded-md overflow-hidden">
-                             <Image src="https://placehold.co/600x400.png" alt="Chart preview" layout="fill" objectFit="cover" data-ai-hint="data chart" />
+                          <div className="relative aspect-video w-full bg-muted rounded-md overflow-hidden p-2">
+                             {chartComponents[index % chartComponents.length]}
                           </div>
                       </CardContent>
                       <CardFooter className="flex justify-between text-sm text-muted-foreground">
