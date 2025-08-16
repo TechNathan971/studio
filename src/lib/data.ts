@@ -1,0 +1,89 @@
+import type { LucideIcon } from 'lucide-react';
+import { LayoutGrid, Database, Table, BarChart, Settings, LifeBuoy, LogOut } from 'lucide-react';
+
+export type NavItem = {
+  title: string;
+  href: string;
+  icon: LucideIcon;
+  label?: string;
+  disabled?: boolean;
+  external?: boolean;
+  collapsible?: boolean;
+  items?: NavItem[];
+};
+
+export const navItems: NavItem[] = [
+  {
+    title: "Clusters",
+    href: "/clusters",
+    icon: LayoutGrid,
+  },
+  {
+    title: "Databases",
+    href: "#",
+    icon: Database,
+    collapsible: true,
+    items: [
+        {
+            title: "ecommerce",
+            href: "/collections",
+            icon: Table,
+        },
+        {
+            title: "analytics",
+            href: "/collections",
+            icon: Table,
+        },
+    ]
+  },
+  {
+    title: "Charts",
+    href: "/charts",
+    icon: BarChart,
+  },
+];
+
+export const userNavItems = [
+    { title: 'Profile', href: '#', icon: 'User' },
+    { title: 'Billing', href: '#', icon: 'CreditCard' },
+    { title: 'Settings', href: '#', icon: 'Settings' },
+];
+
+export const clusters = [
+    { name: "Cluster-0", status: "ok", region: "GCP - us-east-1", version: "7.0.5", type: "M10" },
+    { name: "Cluster-Prod", status: "warning", region: "AWS - eu-west-2", version: "7.0.5", type: "M40" },
+    { name: "Cluster-Staging", status: "ok", region: "Azure - eastus2", version: "6.0.11", type: "M10" },
+    { name: "Legacy-Cluster", status: "paused", region: "AWS - ap-southeast-1", version: "5.0.21", type: "M20" },
+];
+
+export const collections = [
+    { _id: "6a5b1c...", product_name: "Laptop Pro", quantity: 50, price: 1200, in_stock: true },
+    { _id: "9d8e2f...", product_name: "Wireless Mouse", quantity: 200, price: 25, in_stock: true },
+    { _id: "3c4d7a...", product_name: "Mechanical Keyboard", quantity: 0, price: 150, in_stock: false },
+    { _id: "8b9e1d...", product_name: "4K Monitor", quantity: 75, price: 400, in_stock: true },
+    { _id: "5f6g2h...", product_name: "Webcam HD", quantity: 150, price: 60, in_stock: true },
+];
+
+export const chartDashboards = [
+    { id: 1, title: "Sales Performance", description: "Tracks key sales metrics and performance indicators.", charts: 8, lastUpdated: "2 hours ago" },
+    { id: 2, title: "User Engagement", description: "Monitors user activity and engagement across the platform.", charts: 12, lastUpdated: "5 hours ago" },
+    { id: 3, title: "Inventory Status", description: "Real-time view of inventory levels and stock movement.", charts: 5, lastUpdated: "1 day ago" },
+    { id: 4, title: "System Health", description: "Dashboard for monitoring system performance and uptime.", charts: 15, lastUpdated: "15 minutes ago" },
+];
+
+export const usageData = [
+    { name: 'Reads', value: 4000 },
+    { name: 'Writes', value: 3000 },
+    { name: 'Connections', value: 2000 },
+    { name: 'Network In', value: 2780 },
+    { name: 'Network Out', value: 1890 },
+];
+
+export const healthData = [
+  { name: 'Jan', cpu: 30, memory: 45 },
+  { name: 'Feb', cpu: 45, memory: 50 },
+  { name: 'Mar', cpu: 50, memory: 60 },
+  { name: 'Apr', cpu: 55, memory: 58 },
+  { name: 'May', cpu: 60, memory: 70 },
+  { name: 'Jun', cpu: 58, memory: 65 },
+];
