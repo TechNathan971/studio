@@ -14,10 +14,17 @@ import { collections } from "@/lib/data"
 import { Trash2, PlusCircle, Upload, List, Columns, FileJson } from 'lucide-react'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { useToast } from "@/hooks/use-toast"
+import { useSearch } from "@/hooks/use-search"
 
 export default function CollectionsPage() {
     const [docs, setDocs] = useState(collections);
     const { toast } = useToast();
+    const { searchQuery } = useSearch();
+
+    const filteredDocs = docs.filter(doc =>
+        doc.product_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        doc._id.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
     const handleDelete = (id: string) => {
         setDocs(docs.filter(doc => doc._id !== id));
@@ -77,7 +84,7 @@ export default function CollectionsPage() {
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
-                                            {docs.map((doc) => (
+                                            {filteredDocs.map((doc) => (
                                                 <TableRow key={doc._id} className="group/row">
                                                     <TableCell className="font-medium">{doc._id}</TableCell>
                                                     <TableCell>{doc.product_name}</TableCell>
@@ -115,14 +122,14 @@ export default function CollectionsPage() {
                         <TabsContent value="json">
                              <Card>
                                 <CardContent className="p-4">
-                                     <pre className="text-sm bg-muted p-4 rounded-md overflow-x-auto">{JSON.stringify(docs, null, 2)}</pre>
+                                     <pre className="text-sm bg-muted p-4 rounded-md overflow-x-auto">{JSON.stringify(filteredDocs, null, 2)}</pre>
                                 </CardContent>
                              </Card>
                         </TabsContent>
                         <TabsContent value="list">
                            <Card>
                                 <CardContent className="p-4 grid gap-4">
-                                    {docs.map(doc => (
+                                    {filteredDocs.map(doc => (
                                         <div key={doc._id} className="p-3 border rounded-md flex justify-between items-center group/row">
                                             <div>
                                                 <p className="font-mono text-sm">{doc._id}</p>

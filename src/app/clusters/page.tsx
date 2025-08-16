@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { clusters } from "@/lib/data"
 import { CheckCircle, AlertTriangle, PauseCircle, MoreVertical, Play, Link as LinkIcon, Database } from "lucide-react"
+import { useSearch } from "@/hooks/use-search"
 
 const statusMap = {
   ok: { icon: CheckCircle, color: "bg-green-500", label: "Healthy" },
@@ -20,6 +21,13 @@ const statusMap = {
 }
 
 export default function ClustersPage() {
+  const { searchQuery } = useSearch();
+
+  const filteredClusters = clusters.filter(cluster => 
+    cluster.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    cluster.region.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -42,7 +50,7 @@ export default function ClustersPage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-            {clusters.map((cluster) => {
+            {filteredClusters.map((cluster) => {
               const status = statusMap[cluster.status as keyof typeof statusMap] || statusMap.paused;
               return (
                 <Card key={cluster.name} className="flex flex-col group/card">

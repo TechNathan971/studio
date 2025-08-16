@@ -1,3 +1,7 @@
+
+"use client"
+
+import React from 'react';
 import { UserNav } from "@/components/layout/user-nav"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
@@ -11,8 +15,11 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Search, ChevronDown, Building, FolderGit2 } from "lucide-react"
+import { useSearch } from "@/hooks/use-search"
 
 export function Header() {
+  const { searchQuery, setSearchQuery } = useSearch();
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <SidebarTrigger className="md:hidden" />
@@ -59,6 +66,8 @@ export function Header() {
           type="search"
           placeholder="Search resources..."
           className="w-full rounded-lg bg-secondary pl-8 md:w-[200px] lg:w-[320px]"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
         />
       </div>
       <UserNav />

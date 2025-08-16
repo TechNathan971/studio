@@ -11,9 +11,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
+import { useSearch } from "@/hooks/use-search"
 
 
 export default function SupportPage() {
+    const { searchQuery, setSearchQuery } = useSearch();
+
     const faqs = [
         {
             question: "How do I create a new cluster?",
@@ -32,6 +35,11 @@ export default function SupportPage() {
             answer: "Yes, you can manage user permissions by going to 'Settings' and navigating to the 'Users' tab. From there, you can invite new members and assign roles."
         }
     ];
+
+    const filteredFaqs = faqs.filter(faq =>
+        faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
   return (
     <SidebarProvider>
@@ -64,7 +72,12 @@ export default function SupportPage() {
             <CardContent>
                 <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                    <Input placeholder="Search for answers..." className="pl-8" />
+                    <Input 
+                        placeholder="Search for answers..." 
+                        className="pl-8" 
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
                 </div>
             </CardContent>
           </Card>
@@ -74,8 +87,8 @@ export default function SupportPage() {
                 <CardTitle>Frequently Asked Questions</CardTitle>
             </CardHeader>
             <CardContent>
-                <Accordion type="single" collapsible className="w-full">
-                    {faqs.map((faq, index) => (
+                <Accordion type="single" collapsible className="w-full" defaultValue={filteredFaqs.length > 0 ? "item-0" : undefined}>
+                    {filteredFaqs.map((faq, index) => (
                         <AccordionItem value={`item-${index}`} key={index}>
                             <AccordionTrigger>{faq.question}</AccordionTrigger>
                             <AccordionContent>

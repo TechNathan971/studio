@@ -11,8 +11,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { projects } from "@/lib/data"
 import { MoreVertical, Users, Database, Clock, PlusCircle } from "lucide-react"
+import { useSearch } from "@/hooks/use-search"
 
 export default function ProjectsPage() {
+  const { searchQuery } = useSearch();
+
+  const filteredProjects = projects.filter(project => 
+    project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    project.description.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -35,7 +43,7 @@ export default function ProjectsPage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => (
+            {filteredProjects.map((project) => (
               <Card key={project.name} className="flex flex-col group/card">
                 <CardHeader>
                   <div className="flex items-center justify-between">
