@@ -1,8 +1,9 @@
 
 "use client"
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useTheme } from "next-themes";
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
 import { SidebarNav } from "@/components/layout/sidebar-nav"
@@ -15,6 +16,14 @@ import { useToast } from "@/hooks/use-toast"
 
 export default function SettingsPage() {
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
+  const [defaultView, setDefaultView] = useState("dashboard");
+  const [aiSuggestions, setAiSuggestions] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleSaveChanges = () => {
     toast({
@@ -22,6 +31,10 @@ export default function SettingsPage() {
       description: "Your application settings have been updated.",
     });
   };
+  
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <SidebarProvider>
@@ -58,7 +71,7 @@ export default function SettingsPage() {
                         Choose the default page to load after login.
                       </p>
                     </div>
-                    <Select defaultValue="dashboard">
+                    <Select value={defaultView} onValueChange={setDefaultView}>
                         <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Select a page" />
                         </SelectTrigger>
@@ -76,7 +89,7 @@ export default function SettingsPage() {
                         Allow AI to provide suggestions across the app.
                       </p>
                     </div>
-                    <Switch defaultChecked/>
+                    <Switch checked={aiSuggestions} onCheckedChange={setAiSuggestions}/>
                   </div>
                 </CardContent>
                 <CardFooter>
@@ -96,7 +109,7 @@ export default function SettingsPage() {
                         Select your preferred color scheme.
                       </p>
                     </div>
-                    <Select defaultValue="system">
+                    <Select value={theme} onValueChange={setTheme}>
                         <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Select a theme" />
                         </SelectTrigger>
