@@ -1,7 +1,7 @@
 
 "use client"
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
@@ -11,14 +11,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
 import { MoreHorizontal, PlusCircle } from "lucide-react"
 
-const users = [
+const initialUsers = [
   { id: 1, name: "Admin User", email: "admin@example.com", role: "Owner", status: "Active" },
   { id: 2, name: "Developer One", email: "dev1@example.com", role: "Developer", status: "Active" },
   { id: 3, name: "Analyst Bob", email: "bob@example.com", role: "Viewer", status: "Invited" },
   { id: 4, name: "Developer Two", email: "dev2@example.com", role: "Developer", status: "Active" },
 ];
+
+type User = typeof initialUsers[0];
 
 const roleColors: { [key: string]: string } = {
   Owner: "bg-primary text-primary-foreground",
@@ -27,6 +32,29 @@ const roleColors: { [key: string]: string } = {
 };
 
 export default function PermissionsPage() {
+  const [users, setUsers] = useState(initialUsers);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [selectedRole, setSelectedRole] = useState("");
+
+  const handleEditClick = (user: User) => {
+    setSelectedUser(user);
+    setSelectedRole(user.role);
+    setIsEditDialogOpen(true);
+  };
+
+  const handleRoleChange = (role: string) => {
+    setSelectedRole(role);
+  };
+
+  const handleSaveChanges = () => {
+    if (selectedUser) {
+      setUsers(users.map(u => u.id === selectedUser.id ? { ...u, role: selectedRole } : u));
+      setIsEditDialogOpen(false);
+      setSelectedUser(null);
+    }
+  };
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -87,7 +115,7 @@ export default function PermissionsPage() {
                                             </Button>
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent align="end">
-                                            <DropdownMenuItem>Edit Role</DropdownMenuItem>
+                                            <DropdownMenuItem onClick={() => handleEditClick(user)}>Edit Role</DropdownMenuItem>
                                             <DropdownMenuItem>Resend Invitation</DropdownMenuItem>
                                             <DropdownMenuSeparator />
                                             <DropdownMenuItem className="text-destructive">Remove User</DropdownMenuItem>
@@ -100,6 +128,38 @@ export default function PermissionsPage() {
                 </Table>
             </CardContent>
           </Card>
+
+          <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Edit Role for {selectedUser?.name}</DialogTitle>
+                        <DialogDescription>
+                            Select a new role for this user.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="role-select" className="text-right">
+                                Role
+                            </Label>
+                             <Select value={selectedRole} onValueChange={handleRoleChange}>
+                                <SelectTrigger id="role-select" className="col-span-3">
+                                    <SelectValue placeholder="Select a role" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="Owner">Owner</SelectItem>
+                                    <SelectItem value="Developer">Developer</SelectItem>
+                                    <SelectItem value="Viewer">Viewer</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>Cancel</Button>
+                        <Button onClick={handleSaveChanges}>Save Changes</Button>
+                    </DialogFooter>
+                </DialogContent>
+          </Dialog>
            
           <footer className="mt-auto border-t pt-4 text-center text-sm text-muted-foreground">
               <Link href="/support" className="px-2 hover:text-primary">Billing</Link>
