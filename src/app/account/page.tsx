@@ -1,10 +1,10 @@
 
 "use client"
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useActionState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
 import { SidebarNav } from "@/components/layout/sidebar-nav"
@@ -37,7 +37,7 @@ export default function AccountPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const initialState = { message: null, errors: {} };
-  const [state, dispatch] = useFormState(updateUserProfile, initialState);
+  const [state, dispatch] = useActionState(updateUserProfile, initialState);
   
   useEffect(() => {
     if (state?.message) {
