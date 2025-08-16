@@ -3,13 +3,13 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset, SidebarTrigger, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar"
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
 import { SidebarNav } from "@/components/layout/sidebar-nav"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BarChart, LineChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
+import { BarChart, LineChart, Bar, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, AreaChart, Area } from 'recharts'
 import { AlertTriangle, ArrowRightLeft, Database, LayoutDashboard, Link as LinkIcon, ShieldCheck, Activity } from "lucide-react"
 import { usageData, healthData, recentActivity } from "@/lib/data"
 
@@ -31,7 +31,7 @@ function StatCard({ title, value, icon: Icon, isLoading, href }: { title: string
   )
 
   if(href) {
-    return <Link href={href}>{CardComponent}</Link>
+    return <Link href={href} className="no-underline">{CardComponent}</Link>
   }
   return CardComponent;
 }
@@ -84,7 +84,17 @@ export default function DashboardPage() {
                   <Skeleton className="h-[350px] w-full" />
                 ) : (
                   <ResponsiveContainer width="100%" height={350}>
-                    <LineChart data={healthData}>
+                    <AreaChart data={healthData}>
+                       <defs>
+                        <linearGradient id="colorCpu" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.8}/>
+                          <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0}/>
+                        </linearGradient>
+                        <linearGradient id="colorMemory" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.8}/>
+                          <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                       <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
@@ -94,9 +104,9 @@ export default function DashboardPage() {
                           borderColor: "hsl(var(--border))",
                         }}
                       />
-                      <Line type="monotone" dataKey="cpu" stroke="hsl(var(--chart-1))" activeDot={{ r: 8 }} name="CPU (%)" />
-                      <Line type="monotone" dataKey="memory" stroke="hsl(var(--chart-2))" name="Memory (%)" />
-                    </LineChart>
+                      <Area type="monotone" dataKey="cpu" stroke="hsl(var(--chart-1))" fill="url(#colorCpu)" activeDot={{ r: 8 }} name="CPU (%)" />
+                      <Area type="monotone" dataKey="memory" stroke="hsl(var(--chart-2))" fill="url(#colorMemory)" name="Memory (%)" />
+                    </AreaChart>
                   </ResponsiveContainer>
                 )}
               </CardContent>
@@ -123,7 +133,11 @@ export default function DashboardPage() {
                           borderColor: "hsl(var(--border))",
                         }}
                       />
-                      <Bar dataKey="value" fill="hsl(var(--chart-1))" />
+                      <Bar dataKey="value" >
+                        {usageData.map((entry, index) => (
+                           <div key={`cell-${index}`} style={{ backgroundColor: index === 2 ? 'hsl(var(--chart-2))' : 'hsl(var(--chart-1))' }} />
+                        ))}
+                      </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 )}
