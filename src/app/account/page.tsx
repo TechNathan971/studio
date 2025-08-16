@@ -4,6 +4,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useFormState, useFormStatus } from 'react-dom';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
 import { SidebarNav } from "@/components/layout/sidebar-nav"
@@ -15,39 +16,45 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { useToast } from "@/hooks/use-toast"
+import { updateUserProfile } from './actions';
+
+function SubmitButton() {
+    const { pending } = useFormStatus();
+    return (
+        <Button type="submit" disabled={pending}>
+            {pending ? 'Saving...' : 'Save Profile'}
+        </Button>
+    )
+}
 
 export default function AccountPage() {
   const { toast } = useToast();
   
-  // State for persisted profile data
   const [savedName, setSavedName] = useState("Admin User");
   const [savedEmail, setSavedEmail] = useState("admin@example.com");
 
-  // State for temporary edits
-  const [name, setName] = useState(savedName);
-  const [email, setEmail] = useState(savedEmail);
-
   const [avatarSrc, setAvatarSrc] = useState("https://placehold.co/100x100.png");
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const initialState = { message: null, errors: {} };
+  const [state, dispatch] = useFormState(updateUserProfile, initialState);
   
   useEffect(() => {
-    setName(savedName);
-    setEmail(savedEmail);
-  }, [savedName, savedEmail]);
-
-
-  const handleSaveProfile = () => {
-    // In a real app, you'd call an API here.
-    // For now, we'll just update the "saved" state.
-    setSavedName(name);
-    setSavedEmail(email);
-    
-    console.log("Saving profile:", { name, email });
-    toast({
-      title: "Profile Updated",
-      description: "Your profile information has been successfully updated.",
-    });
-  };
+    if (state?.message) {
+      if(state.errors) {
+         toast({
+          title: "Error",
+          description: state.message,
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Profile Updated",
+          description: state.message,
+        });
+      }
+    }
+  }, [state, toast]);
 
   const handleUpdatePassword = () => {
      toast({
@@ -114,39 +121,43 @@ export default function AccountPage() {
               <TabsTrigger value="notifications">Notifications</TabsTrigger>
             </TabsList>
             <TabsContent value="profile">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Profile</CardTitle>
-                  <CardDescription>This is how others will see you on the site.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex items-center gap-4">
-                    <Avatar className="h-20 w-20">
-                      <AvatarImage src={avatarSrc} alt="@user" data-ai-hint="user avatar" />
-                      <AvatarFallback>U</AvatarFallback>
-                    </Avatar>
-                    <Input 
-                      type="file" 
-                      ref={fileInputRef} 
-                      onChange={handleFileChange} 
-                      className="hidden" 
-                      accept="image/*"
-                    />
-                    <Button variant="outline" onClick={handlePhotoChangeClick}>Change Photo</Button>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button onClick={handleSaveProfile}>Save Profile</Button>
-                </CardFooter>
-              </Card>
+              <form action={dispatch}>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Profile</CardTitle>
+                    <CardDescription>This is how others will see you on the site.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="flex items-center gap-4">
+                      <Avatar className="h-20 w-20">
+                        <AvatarImage src={avatarSrc} alt="@user" data-ai-hint="user avatar" />
+                        <AvatarFallback>U</AvatarFallback>
+                      </Avatar>
+                      <Input 
+                        type="file" 
+                        ref={fileInputRef} 
+                        onChange={handleFileChange} 
+                        className="hidden" 
+                        accept="image/*"
+                      />
+                      <Button variant="outline" type="button" onClick={handlePhotoChangeClick}>Change Photo</Button>
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="name">Name</Label>
+                      <Input id="name" name="name" defaultValue={savedName} />
+                       {state?.errors?.name && <p className="text-sm text-destructive">{state.errors.name[0]}</p>}
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" name="email" type="email" defaultValue={savedEmail} />
+                      {state?.errors?.email && <p className="text-sm text-destructive">{state.errors.email[0]}</p>}
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <SubmitButton />
+                  </CardFooter>
+                </Card>
+              </form>
             </TabsContent>
             <TabsContent value="security">
               <Card>
