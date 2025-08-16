@@ -1,53 +1,27 @@
 
 "use client"
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarInset } from "@/components/ui/sidebar"
 import { Header } from "@/components/layout/header"
 import { SidebarNav } from "@/components/layout/sidebar-nav"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 
 export default function SettingsPage() {
   const { toast } = useToast();
-  const [name, setName] = useState("Admin User");
-  const [email, setEmail] = useState("admin@example.com");
-
-  const handleSaveProfile = () => {
-    toast({
-      title: "Profile Updated",
-      description: "Your profile information has been successfully updated.",
-    });
-  };
-
-  const handleUpdatePassword = () => {
-     toast({
-      title: "Password Updated",
-      description: "Your password has been changed successfully.",
-    });
-  };
 
   const handleSaveChanges = () => {
     toast({
-      title: "Preferences Saved",
-      description: "Your notification settings have been updated.",
+      title: "Settings Saved",
+      description: "Your application settings have been updated.",
     });
   };
-  
-  const handleChangePhoto = () => {
-    toast({
-      title: "Photo Changed",
-      description: "Your profile picture has been updated.",
-    });
-  }
 
   return (
     <SidebarProvider>
@@ -66,110 +40,79 @@ export default function SettingsPage() {
         <Header />
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
           <div>
-            <h1 className="text-lg font-semibold md:text-2xl">Account Settings</h1>
-            <p className="text-muted-foreground">Manage your account, profile, and notification settings.</p>
+            <h1 className="text-lg font-semibold md:text-2xl">Application Settings</h1>
+            <p className="text-muted-foreground">Configure your application settings and preferences.</p>
           </div>
           
-          <Tabs defaultValue="profile" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="profile">Profile</TabsTrigger>
-              <TabsTrigger value="security">Security</TabsTrigger>
-              <TabsTrigger value="notifications">Notifications</TabsTrigger>
-            </TabsList>
-            <TabsContent value="profile">
-              <Card>
+          <div className="grid gap-6">
+            <Card>
                 <CardHeader>
-                  <CardTitle>Profile</CardTitle>
-                  <CardDescription>This is how others will see you on the site.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex items-center gap-4">
-                    <Avatar className="h-20 w-20">
-                      <AvatarImage src="https://placehold.co/100x100.png" alt="@user" data-ai-hint="user avatar" />
-                      <AvatarFallback>U</AvatarFallback>
-                    </Avatar>
-                    <Button variant="outline" onClick={handleChangePhoto}>Change Photo</Button>
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button onClick={handleSaveProfile}>Save Profile</Button>
-                </CardFooter>
-              </Card>
-            </TabsContent>
-            <TabsContent value="security">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Security</CardTitle>
-                  <CardDescription>Update your password and manage account security.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid gap-2">
-                    <Label htmlFor="current-password">Current Password</Label>
-                    <Input id="current-password" type="password" />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="new-password">New Password</Label>
-                    <Input id="new-password" type="password" />
-                  </div>
-                   <div className="grid gap-2">
-                    <Label htmlFor="confirm-password">Confirm New Password</Label>
-                    <Input id="confirm-password" type="password" />
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button onClick={handleUpdatePassword}>Update Password</Button>
-                </CardFooter>
-              </Card>
-            </TabsContent>
-            <TabsContent value="notifications">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Notifications</CardTitle>
-                  <CardDescription>Manage how you receive notifications.</CardDescription>
+                    <CardTitle>General</CardTitle>
+                    <CardDescription>General settings for the application dashboard.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
                     <div className="space-y-0.5">
-                      <Label>Product Updates</Label>
-                      <p className="text-xs text-muted-foreground">
-                        Receive emails about new features and product updates.
-                      </p>
-                    </div>
-                    <Switch defaultChecked />
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
-                    <div className="space-y-0.5">
-                      <Label>Security Alerts</Label>
+                      <Label>Default Dashboard View</Label>
                        <p className="text-xs text-muted-foreground">
-                        Receive emails about suspicious activity in your account.
+                        Choose the default page to load after login.
                       </p>
                     </div>
-                    <Switch defaultChecked />
+                    <Select defaultValue="dashboard">
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select a page" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="dashboard">Dashboard</SelectItem>
+                            <SelectItem value="clusters">Clusters</SelectItem>
+                            <SelectItem value="charts">Charts</SelectItem>
+                        </SelectContent>
+                    </Select>
                   </div>
+                  <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
+                    <div className="space-y-0.5">
+                      <Label>Enable AI Suggestions</Label>
+                       <p className="text-xs text-muted-foreground">
+                        Allow AI to provide suggestions across the app.
+                      </p>
+                    </div>
+                    <Switch defaultChecked/>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                    <Button onClick={handleSaveChanges}>Save Changes</Button>
+                </CardFooter>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>Appearance</CardTitle>
+                    <CardDescription>Customize the look and feel of the application.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
                    <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
                     <div className="space-y-0.5">
-                      <Label>Weekly Reports</Label>
+                      <Label>Theme</Label>
                        <p className="text-xs text-muted-foreground">
-                        Get a summary of your account activity delivered weekly.
+                        Select your preferred color scheme.
                       </p>
                     </div>
-                    <Switch />
+                    <Select defaultValue="system">
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select a theme" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="light">Light</SelectItem>
+                            <SelectItem value="dark">Dark</SelectItem>
+                            <SelectItem value="system">System</SelectItem>
+                        </SelectContent>
+                    </Select>
                   </div>
                 </CardContent>
                 <CardFooter>
-                    <Button onClick={handleSaveChanges}>Save Preferences</Button>
+                    <Button onClick={handleSaveChanges}>Save Changes</Button>
                 </CardFooter>
-              </Card>
-            </TabsContent>
-          </Tabs>
+            </Card>
+          </div>
 
           <footer className="mt-auto border-t pt-4 text-center text-sm text-muted-foreground">
               <Link href="/billing" className="px-2 hover:text-primary">Billing</Link>

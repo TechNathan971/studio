@@ -18,7 +18,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuPortal,
 } from "@/components/ui/dropdown-menu"
-import { Moon, Sun, Monitor, User, CreditCard, Settings, LifeBuoy, LogOut, Lock } from "lucide-react"
+import { Moon, Sun, Monitor, User, CreditCard, Settings, LifeBuoy, LogOut, Lock, Cog } from "lucide-react"
 
 export function UserNav() {
   const { setTheme } = useTheme()
@@ -48,7 +48,7 @@ export function UserNav() {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem asChild>
-            <Link href="/settings">
+            <Link href="/account">
               <User className="mr-2 h-4 w-4" />
               <span>Profile</span>
             </Link>
@@ -61,8 +61,8 @@ export function UserNav() {
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
              <Link href="/settings">
-                <Settings className="mr-2 h-4 w-4" />
-                <span>Settings</span>
+                <Cog className="mr-2 h-4 w-4" />
+                <span>App Settings</span>
               </Link>
           </DropdownMenuItem>
           {userRole === "Owner" && (
